@@ -1,0 +1,19 @@
+# Example pack-mm YAML config: pack 10 H2O molecules into a spherical MOF pore
+# Run with: packmm --config mof_water.yaml --device cuda
+
+system: examples/data/UiO-66.cif
+molecule: H2O
+nmols: 10
+where: sphere
+centre: 10.0,10.0,10.0
+radius: 5.0
+arch: mace_mp
+model: small-0b2
+dispersion: false
+temperature: 300.0
+threshold: 0.5
+ntries: 50
+seed: 2025
+geometry: false
+out-path: outputs
+log: pack-mm.log

@@ -1,0 +1,14 @@
+{
+  "name": "ml-peg",
+  "version": "0.7.0",
+  "description": "Comprehensive AI skills, execution rules, and benchmark development guides for ddmms/ml-peg (ML Performance and Extrapolation Guide for MLIPs).",
+  "author": {
+    "name": "DDMMS / ML-PEG Contributors",
+    "url": "https://github.com/ddmms/ml-peg"
+  },
+  "homepage": "https://ddmms.github.io/ml-peg/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ddmms/ml-peg.git"
+  }
+}
