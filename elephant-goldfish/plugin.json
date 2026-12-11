@@ -1,0 +1,14 @@
+{
+  "name": "elephant-goldfish",
+  "version": "1.0.0",
+  "description": "Elephant/Goldfish multi-agent software engineering workflow skills (brainstorm, PRD, bug fix, new feature, pre-commit review) and execution rules for Antigravity, grounded in ddmms/elephant-goldfish (branch ddmms).",
+  "author": {
+    "name": "DDMMS / elephant-goldfish Contributors",
+    "url": "https://github.com/ddmms/elephant-goldfish"
+  },
+  "homepage": "https://github.com/ddmms/elephant-goldfish/tree/ddmms",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ddmms/elephant-goldfish.git"
+  }
+}

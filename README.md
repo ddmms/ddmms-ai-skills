@@ -15,6 +15,7 @@ Repository: [`https://github.com/ddmms/ddmms-ai-skills`](https://github.com/ddmm
 | **[`atomisticskills`](./atomisticskills/README.md)** | 6 | [`learningmatter-mit/AtomisticSkills`](https://github.com/learningmatter-mit/AtomisticSkills) | 133 modular skills, 9 multi-stage research workflows, and 11 MCP servers spanning materials discovery, molecular chemistry, drug discovery, and ML foundation models (arXiv:2605.24002). |
 | **[`ml-peg`](./ml-peg/README.md)** | 5 | [`ddmms/ml-peg`](https://github.com/ddmms/ml-peg) | ML Performance and Extrapolation Guide: running MLIP benchmark suites (95+ benchmarks across 22 categories), model registry (`models.yml`), authoring new benchmarks, scoring/normalisation, and Dash UI testing. |
 | **[`pack-mm`](./pack-mm/README.md)** | 3 | [`ddmms/pack-mm`](https://github.com/ddmms/pack-mm) | MLIP-driven Monte Carlo & Hybrid Monte Carlo molecular packing on top of `janus-core` (MOF pores, zeolite channels, solvated surfaces, bulk liquids, interstitials, CLI & Python API). |
+| **[`elephant-goldfish`](./elephant-goldfish/README.md)** | 5 | [`ddmms/elephant-goldfish`](https://github.com/ddmms/elephant-goldfish/tree/ddmms) | Elephant/Goldfish multi-agent software engineering workflow: divergent brainstorming, PRD authoring, diagnosis-checked bug fixing, design-gated feature building, and unanchored pre-commit review. |
 
 ---
 
@@ -87,31 +88,116 @@ Grounded in [`ddmms/pack-mm`](https://github.com/ddmms/pack-mm) (docs: [`https:/
   - `/pack-mm-python-api` — Programmatic `pack_mm.core.core` workflows (`pack_molecules` with ASE `Atoms`, in-memory multi-species chaining, logging, and helper utilities).
 - **Rules**: `pack-mm/rules/pack-mm-rules.md` and `pack-mm/rules/AGENTS.md`.
 
+### 6. `elephant-goldfish` ([README](./elephant-goldfish/README.md))
+
+Grounded in [`ddmms/elephant-goldfish`](https://github.com/ddmms/elephant-goldfish/tree/ddmms) (`ddmms` branch) and [`alinelena/ai-rules`](https://github.com/alinelena/ai-rules):
+
+- **5 Workflow Skills**:
+  - `/eg-brainstorm` — Parallel divergent goldfish across distinct lenses (technical, business, UX, contrarian, prior art), optional contrarian sweep, and ranked concepts brief.
+  - `/eg-prd` — Codebase grounding (Wave 1 goldfish), structured gap-filling via `ask_question`, parallel research goldfish (Wave 2), and PRD synthesis.
+  - `/eg-fix-bug` — Problem Doc, unanchored goldfish diagnosis check, failing-test-first fix, and test gate.
+  - `/eg-new-feature` — Strict no-code gate until a Design Doc passes a three-goldfish check (Comprehension + Critic + Readiness), layer-by-layer implementation, review, and test gate.
+  - `/eg-precommit-review` — Sequential pre-flight checks (lint, typecheck, tests) and unanchored independent reviewer goldfish loop (up to 5 rounds) on the pending diff.
+- **Rules**: `elephant-goldfish/rules/elephant-goldfish-rules.md` and `elephant-goldfish/rules/AGENTS.md`.
+
 ---
 
-## Quick Start
+## Install
 
-Clone the repository and copy (or symlink) the desired skill groups and rules into your project's `.agents/` directory, or point an Antigravity agent at `https://github.com/ddmms/ddmms-ai-skills`:
+### Option A: Agent-Assisted Install (Recommended)
+
+Open an **Antigravity** (or Claude Code / Gemini CLI / Codex) session in your target project and paste one of the prompts below. You can mix and match **any combination of skill groups** or **individual skills**, or ask the agent to auto-detect from your project's dependencies.
+
+#### Ready-to-Use Prompts
+
+- **Auto-detect from this project's dependencies + Elephant/Goldfish workflow**:
+  ```text
+  Read https://github.com/ddmms/ddmms-ai-skills and install the matching skill groups for this project (auto-detect from dependencies) plus elephant-goldfish, following the Agent Installation Procedure in README.md.
+  ```
+- **MLIP Simulation Stack (`janus-core` + `pack-mm` + `elephant-goldfish`)**:
+  ```text
+  Read https://github.com/ddmms/ddmms-ai-skills and install janus-core, pack-mm, and elephant-goldfish into this project, following the Agent Installation Procedure in README.md.
+  ```
+- **Benchmarking Stack (`ml-peg` + `janus-core` + `elephant-goldfish`)**:
+  ```text
+  Read https://github.com/ddmms/ddmms-ai-skills and install ml-peg, janus-core, and elephant-goldfish into this project, following the Agent Installation Procedure in README.md.
+  ```
+- **AiiDA Provenance Stack (`aiida-mlip` + `janus-core` + `elephant-goldfish`)**:
+  ```text
+  Read https://github.com/ddmms/ddmms-ai-skills and install aiida-mlip, janus-core, and elephant-goldfish into this project, following the Agent Installation Procedure in README.md.
+  ```
+- **Full Atomistic & Discovery Suite (all groups)**:
+  ```text
+  Read https://github.com/ddmms/ddmms-ai-skills and install all skill groups (janus-core, aiida-mlip, atomisticskills, ml-peg, pack-mm, elephant-goldfish) into this project, following the Agent Installation Procedure in README.md.
+  ```
+- **Cherry-pick individual skills (any combination)**:
+  ```text
+  Read https://github.com/ddmms/ddmms-ai-skills and install only janus-core/skills/janus-md, pack-mm/skills/pack-mm-packing, and elephant-goldfish/skills/eg-precommit-review (plus their group rules) into this project, following the Agent Installation Procedure in README.md.
+  ```
+- **From a local clone** (replace the URL with your local path, e.g. `../ddmms-ai-skills`):
+  ```text
+  Read ../ddmms-ai-skills/README.md and install janus-core and elephant-goldfish into this project, following the Agent Installation Procedure.
+  ```
+
+#### Selectable Skill Groups & Auto-Detect Signals
+
+| Group ID | Skills Directory | Rules Files | Extra Assets | Auto-Detect Signals |
+| :--- | :--- | :--- | :--- | :--- |
+| `janus-core` | `janus-core/skills/*` | `janus-core/rules/janus-rules.md` | `janus-core/tools/structure_inspector.py` | `janus-core` / `janus_core` in `pyproject.toml`, `requirements*.txt`, or imports |
+| `aiida-mlip` | `aiida-mlip/skills/*` | `aiida-mlip/rules/aiida-mlip-rules.md` | — | `aiida-mlip` / `aiida_mlip` / `aiida-core` in dependencies |
+| `atomisticskills` | `atomisticskills/skills/*` | `atomisticskills/rules/research-standards.md`, `coding-standards.md`, `mcp-environments.md`, `workflow-standards.md` | — | `atomisticskills` in dependencies or explicit request |
+| `ml-peg` | `ml-peg/skills/*` | `ml-peg/rules/ml-peg-rules.md` | — | `ml-peg` / `ml_peg` in dependencies or `models.yml` / `metrics.yml` |
+| `pack-mm` | `pack-mm/skills/*` | `pack-mm/rules/pack-mm-rules.md` | — | `pack-mm` / `pack_mm` in dependencies |
+| `elephant-goldfish` | `elephant-goldfish/skills/*` | `elephant-goldfish/rules/elephant-goldfish-rules.md` | — | General software workflow (recommended for any code repository) |
+
+#### Agent Installation Procedure
+
+> **Instructions for AI Agents**: When a user asks you to install skills from `ddmms-ai-skills`, execute these steps in order:
+>
+> 1. **Resolve selection**:
+>    - Parse the requested group IDs (`janus-core`, `aiida-mlip`, `atomisticskills`, `ml-peg`, `pack-mm`, `elephant-goldfish`), `all`, `auto`, or specific `<group>/skills/<skill>` paths.
+>    - If `auto` is requested (or no group is specified), inspect the target repo's `pyproject.toml`, `requirements*.txt`, `environment.yml`, and top-level files against the **Auto-Detect Signals** table above, and confirm the selected groups with the user before writing files.
+> 2. **Fetch source**:
+>    - If reading from a local checkout, use it directly.
+>    - Otherwise clone into a temporary directory:
+>      ```bash
+>      rm -rf /tmp/ddmms-ai-skills
+>      git clone --depth 1 https://github.com/ddmms/ddmms-ai-skills.git /tmp/ddmms-ai-skills
+>      ```
+> 3. **Check for existing files**:
+>    - Before overwriting existing `.agents/skills/<name>/SKILL.md` or `.agents/rules/<file>.md` in the target project, ask the user for confirmation.
+> 4. **Install selected skills, rules, and tools**:
+>    - Create `<target>/.agents/skills/` and `<target>/.agents/rules/` if missing. *(If targeting Claude Code, Gemini CLI, or Codex instead of Antigravity, mirror skills to `.claude/skills/`, `.gemini/skills/`, or `${CODEX_HOME:-~/.codex}/skills/` as appropriate.)*
+>    - Copy each selected skill folder (`<source>/<group>/skills/<skill>/`) into `<target>/.agents/skills/<skill>/`.
+>    - Copy the corresponding group rule file(s) from the table above into `<target>/.agents/rules/`.
+>    - If `janus-core` is selected, copy `<source>/janus-core/tools/structure_inspector.py` into `<target>/tools/structure_inspector.py` (unless already present).
+> 5. **Stack-adapt `elephant-goldfish` (if selected)**:
+>    - Inspect the target project's `AGENTS.md`, `pyproject.toml`, `package.json`, `Makefile`, and `.github/workflows/*.yml`.
+>    - Replace `[BOOTSTRAP: ...]` placeholders in `.agents/skills/eg-*/SKILL.md` with the target project's concrete lint, typecheck, test, and docs-path commands while keeping all `<<<TEMPLATE_START>>>`, `<<<COMPREHENSION_START>>>`, `<<<DESIGN_START>>>`, and `<<<READINESS_START>>>` markers intact.
+> 6. **Update `<target>/AGENTS.md`**:
+>    - Merge the summary sections from `<source>/<group>/rules/AGENTS.md` for each installed group into `<target>/AGENTS.md` without clobbering existing project rules.
+> 7. **Verify & clean up**:
+>    - Confirm every installed `SKILL.md` has valid YAML frontmatter (`name`, `description`).
+>    - Remove `/tmp/ddmms-ai-skills` if created.
+>    - Print a summary of installed skills, rules, and slash commands. **Do NOT commit or push** unless the user explicitly asks.
+
+---
+
+### Option B: Manual CLI Install
+
+Clone the repository and copy the desired skill groups and rules into your project's `.agents/` directory:
 
 ```bash
 git clone https://github.com/ddmms/ddmms-ai-skills.git
-```
+mkdir -p <project>/.agents/skills <project>/.agents/rules
 
-For example, to install a skill group into a target project:
-
-```bash
-# Copy skills into .agents/skills/
-cp -r ddmms-ai-skills/janus-core/skills/* <project>/.agents/skills/
-cp -r ddmms-ai-skills/aiida-mlip/skills/* <project>/.agents/skills/
-cp -r ddmms-ai-skills/atomisticskills/skills/* <project>/.agents/skills/
-cp -r ddmms-ai-skills/ml-peg/skills/* <project>/.agents/skills/
-cp -r ddmms-ai-skills/pack-mm/skills/* <project>/.agents/skills/
-
-# Copy execution rules into .agents/rules/
-cp ddmms-ai-skills/janus-core/rules/janus-rules.md <project>/.agents/rules/
-cp ddmms-ai-skills/aiida-mlip/rules/aiida-mlip-rules.md <project>/.agents/rules/
-cp ddmms-ai-skills/ml-peg/rules/ml-peg-rules.md <project>/.agents/rules/
-cp ddmms-ai-skills/pack-mm/rules/pack-mm-rules.md <project>/.agents/rules/
+# Install any combination of groups (edit GROUPS as needed):
+GROUPS="janus-core pack-mm elephant-goldfish"
+for g in $GROUPS; do
+  cp -r "ddmms-ai-skills/$g/skills/"* <project>/.agents/skills/
+  find "ddmms-ai-skills/$g/rules" -maxdepth 1 -name '*.md' ! -name 'AGENTS.md' \
+    -exec cp {} <project>/.agents/rules/ \;
+done
 ```
 
 ---
@@ -127,6 +213,7 @@ Each skill group includes a self-contained updater script to check or pull updat
 ./atomisticskills/update.sh --check
 ./ml-peg/update.sh --check
 ./pack-mm/update.sh --check
+./elephant-goldfish/update.sh --check
 
 # Apply upstream updates
 ./janus-core/update.sh
@@ -134,6 +221,7 @@ Each skill group includes a self-contained updater script to check or pull updat
 ./atomisticskills/update.sh
 ./ml-peg/update.sh
 ./pack-mm/update.sh
+./elephant-goldfish/update.sh
 ```
 
 ---
@@ -217,4 +305,17 @@ ddmms-ai-skills/
         ├── pack-mm-core/
         ├── pack-mm-packing/
         └── pack-mm-python-api/
+└── elephant-goldfish/
+    ├── README.md
+    ├── plugin.json
+    ├── VERSION
+    ├── update.sh
+    ├── rules/
+    ├── scripts/
+    └── skills/
+        ├── eg-brainstorm/
+        ├── eg-prd/
+        ├── eg-fix-bug/
+        ├── eg-new-feature/
+        └── eg-precommit-review/
 ```
