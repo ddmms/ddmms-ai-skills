@@ -1,0 +1,4 @@
+interface:
+  display_name: "Add ML-PEG Model"
+  short_description: "Integrate and validate ML-PEG models"
+  default_prompt: "Use $mlpeg-add-model to add and validate a model in ML-PEG."
