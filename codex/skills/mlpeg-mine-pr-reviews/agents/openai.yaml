@@ -1,4 +1,0 @@
-interface:
-  display_name: "ML-PEG PR Mining"
-  short_description: "Mine benchmark PRs and refresh review rules"
-  default_prompt: "Use $mlpeg-mine-pr-reviews to mine merged benchmark PR feedback and report recurring issues with links."
