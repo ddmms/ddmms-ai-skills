@@ -6,6 +6,10 @@ Repository: [`https://github.com/ddmms/ddmms-ai-skills`](https://github.com/ddmm
 
 ---
 
+## Codex
+
+The [Codex section](./codex/README.md) provides four ML-PEG skills for adding models, building benchmarks, reviewing a pull request and analysing review history. It includes separate installation instructions and example prompts.
+
 ## Included Skill Groups
 
 | Group | Skills | Upstream Project | Purpose |
@@ -231,6 +235,10 @@ Each skill group includes a self-contained updater script to check or pull updat
 ```text
 ddmms-ai-skills/
 ├── README.md
+├── codex/
+│   ├── README.md
+│   ├── skills/
+│   └── tests/
 ├── janus-core/
 │   ├── README.md
 │   ├── plugin.json

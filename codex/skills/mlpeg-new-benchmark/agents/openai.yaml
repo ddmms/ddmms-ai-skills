@@ -1,0 +1,4 @@
+interface:
+  display_name: "New ML-PEG Benchmark"
+  short_description: "Build and test a benchmark across all three stages"
+  default_prompt: "Use $mlpeg-new-benchmark to implement a benchmark from my dataset and verify the calculation, analysis and app."

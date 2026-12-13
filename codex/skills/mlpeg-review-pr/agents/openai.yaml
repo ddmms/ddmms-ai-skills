@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review ML-PEG PR"
+  short_description: "Review benchmark, model and dashboard changes"
+  default_prompt: "Use $mlpeg-review-pr to review this ML-PEG pull request and draft comments locally."
